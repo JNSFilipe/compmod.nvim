@@ -1,0 +1,87 @@
+*compmod.nvim* Asynchronous compile/run helper for Neovim
+
+==============================================================================
+INTRODUCTION                                                    *compmod-intro*
+
+compmod.nvim opens shell command output in a compilation buffer and highlights
+diagnostics that look like:
+
+>
+  path/to/file:12:3: message
+<
+
+The compilation buffer provides mappings for moving between diagnostics and
+opening the referenced source location.
+
+==============================================================================
+SETUP                                                          *compmod-setup*
+
+>
+  require("compmod").setup({
+    split = "botright new",
+    prompt_before_kill = true,
+    highlight_errors = true,
+    commands = true,
+    keymaps = false,
+  })
+<
+
+Options:
+
+                                                        *compmod-options*
+  split                  Window command used for output buffers.
+  prompt_before_kill     Ask before stopping a currently running process.
+  highlight_errors       Highlight file, line, and column parts.
+  commands               Create user commands.
+  keymaps                false, true, or a mapping table.
+  make_command           Base Make command. Default: "make -k".
+  grep_command           Base grep command. Default: "rg --vimgrep --smart-case".
+  picker                 Optional function(items, opts, on_select).
+
+==============================================================================
+COMMANDS                                                    *compmod-commands*
+
+                                                        *:CompmodRun*
+:CompmodRun {cmd}
+        Run {cmd} asynchronously.
+
+                                                        *:CompmodCompile*
+:CompmodCompile
+        Prompt for a command and run it asynchronously.
+
+                                                        *:CompmodGrep*
+:CompmodGrep
+        Prompt for a grep pattern and run 'grep_command'.
+
+                                                        *:CompmodMake*
+:CompmodMake
+        Pick a Makefile target and run it with 'make_command'.
+
+                                                        *:CompmodStop*
+:CompmodStop
+        Stop the active compmod process.
+
+==============================================================================
+API                                                              *compmod-api*
+
+                                                        *compmod.run_command_async()*
+run_command_async({cmd}, {opts})
+        Run {cmd} asynchronously and return the output buffer handle.
+
+                                                        *compmod.prompt_and_run_command_async()*
+prompt_and_run_command_async()
+        Prompt for a command.
+
+                                                        *compmod.grep_async()*
+grep_async()
+        Prompt for a grep pattern.
+
+                                                        *compmod.make_targets_async()*
+make_targets_async({opts})
+        Pick a target from Makefile, makefile, or Makefile.in.
+
+                                                        *compmod.stop()*
+stop()
+        Stop the active process.
+
+vim:tw=78:ts=8:ft=help:norl:
